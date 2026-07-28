@@ -1,0 +1,7 @@
+{
+    "id": "user-fixture-001",
+    "name": "Fixture User",
+    "email": "fixture.user@example.com",
+    "preferences": ["bakery", "pastry"],
+    "visited_market_ids": ["mkt-002"]
+}
