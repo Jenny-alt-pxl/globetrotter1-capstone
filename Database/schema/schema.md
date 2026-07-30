@@ -25,7 +25,7 @@ to a proper database.
 | `id`               | string   | primary key, e.g. `mkt-001` |
 | `slug`             | string   | matches the folder name under `frontend/images/<slug>/` |
 | `name`             | string   | |
-| `type`             | string   | `open_air_market` \| `supermarket` \| `supermarket_bakery` |
+| `type`             | string   | `open_air_market` \| `supermarket` \| `supermarket_bakery` \| `restaurant` \| `street_food` \| `cafe` \| `grocery_store` |
 | `neighborhood`     | string   | |
 | `address`          | string   | |
 | `description`      | string   | |

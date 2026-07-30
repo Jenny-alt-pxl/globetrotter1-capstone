@@ -1,0 +1,372 @@
+﻿/* ============================================================
+   GlobeTrotter Yaounde -- styles.css
+   Bold, energetic, cool-tone identity: blue / teal / violet,
+   balanced across the page instead of one color dominating.
+   Monogram "J" market-stamp badge in the logo.
+   ============================================================ */
+
+:root{
+  --blue:#0F9D58;
+  --blue-deep:#0B7A44;
+  --violet:#F4772E;
+  --violet-deep:#C25A1E;
+  --teal:#D8A32B;
+  --teal-deep:#A67A1E;
+  --coral:#E85D4C;
+  --plum:#8B5FBF;
+  --slate:#5C6B8A;
+  --bg:#F2F4FC;
+  --ink:#10102B;
+  --card:#FFFFFF;
+  --line: rgba(16,16,43,0.14);
+  --radius: 16px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height:1.5;
+}
+h1,h2,h3,.display{
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  font-weight:700;
+  letter-spacing:-0.01em;
+}
+a{color:inherit;}
+
+.wax-print{ background:none; }
+
+header.top{
+  padding: 18px 28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:3px solid var(--ink);
+  background:var(--card);
+  position:sticky; top:0; z-index:50;
+}
+.brand{display:flex; align-items:center; gap:12px;}
+.brand-mark{
+  width:40px;height:40px;border-radius:50%;
+  background: conic-gradient(var(--blue) 0 33%, var(--violet) 33% 66%, var(--teal) 66% 100%);
+  border:2.5px solid var(--ink);
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.brand-mark::after{
+  content:"J";
+  color:#fff;
+  font-family: Georgia, serif;
+  font-weight:700;
+  font-size:18px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+.brand .name{font-size:1.2rem; font-weight:700; color:var(--blue-deep);}
+.brand .tag{font-size:0.72rem; color:var(--teal-deep); text-transform:uppercase; letter-spacing:0.08em; font-weight:600;}
+nav.auth-area{display:flex; gap:10px; align-items:center;}
+
+button, .btn{
+  font-family: inherit;
+  font-weight:700;
+  border-radius:10px;
+  border:2.5px solid var(--ink);
+  padding:9px 18px;
+  background:var(--card);
+  cursor:pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+  font-size:0.9rem;
+}
+button.primary{background:var(--violet); color:#fff; border-color:var(--ink); box-shadow:3px 3px 0 var(--ink);}
+button.secondary{background:var(--teal); color:#fff; border-color:var(--ink); box-shadow:3px 3px 0 var(--ink);}
+button.ghost{background:transparent;}
+button.primary:hover, button.secondary:hover{transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--ink);}
+button.primary:active, button.secondary:active{transform:translate(1px,1px); box-shadow:1px 1px 0 var(--ink);}
+#userChip{display:none; align-items:center; gap:8px; font-weight:700;}
+#userChip .pill{background:var(--blue); color:#fff; padding:6px 14px; border-radius:999px; font-size:0.85rem;}
+
+.hero{
+  display:grid; grid-template-columns: 1.15fr 0.85fr; gap:44px; align-items:center;
+  padding: 56px 28px 44px; max-width:1180px; margin:0 auto;
+}
+.hero h1{font-size: clamp(2.1rem, 4vw, 3.1rem); line-height:1.05; margin:0 0 14px; color:var(--blue-deep);}
+.hero .lede{font-size:1.05rem; max-width:54ch; color:#3c3c4e;}
+.hero-cta{display:flex; gap:12px; margin-top:24px; flex-wrap:wrap;}
+.hero-stats{display:flex; gap:28px; margin-top:28px; flex-wrap:wrap;}
+.hero-stats .stat b{display:block; font-size:1.5rem; font-family:Georgia, serif; color:var(--blue-deep);}
+.hero-stats .stat span{font-size:0.7rem; text-transform:uppercase; letter-spacing:.05em; font-weight:700; color:#5f5f78;}
+.friday-badge{
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--teal); color:#fff; border:2.5px solid var(--ink); border-radius:999px;
+  padding:6px 14px; font-weight:700; font-size:0.82rem; margin-bottom:18px;
+  box-shadow:3px 3px 0 var(--ink);
+}
+.friday-badge::before{content:"\25CF"; color:#fff;}
+
+.hero-art{
+  aspect-ratio: 4/3.3;
+  border-radius: var(--radius);
+  border:2.5px solid var(--ink);
+  position:relative;
+  overflow:hidden;
+  box-shadow:6px 6px 0 var(--ink);
+  background: linear-gradient(135deg, var(--blue) 0%, var(--violet) 100%);
+}
+.hero-art .layer{position:absolute; inset:0;}
+.hero-art .l1{background:transparent;}
+.hero-art .l2{background:var(--teal); opacity:0.85; clip-path: polygon(0 0, 100% 0, 100% 40%, 0 62%);}
+.hero-art .l3{opacity:0;}
+.hero-art .diamonds{
+  position:absolute; inset:0;
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.16) 0 8px, transparent 8px 26px),
+                     repeating-linear-gradient(-45deg, rgba(16,16,43,0.14) 0 8px, transparent 8px 26px);
+}
+.hero-art .stalls{position:absolute; bottom:16px; left:0; right:0; display:flex; justify-content:space-around; padding:0 20px;}
+.hero-art .stall{width:14%; aspect-ratio:1/1.35; background:var(--bg); border:2.5px solid var(--ink); border-radius:6px 6px 2px 2px;}
+.hero-art .stall:nth-child(2n){background:var(--violet);}
+.hero-art .stall:nth-child(3n){background:var(--teal);}
+
+.search-bar{ max-width:1180px; margin:0 auto 8px; padding:0 28px; }
+.search-panel{
+  background:var(--card); border:2.5px solid var(--ink); border-radius: var(--radius);
+  padding:18px; display:grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap:12px;
+  box-shadow:5px 5px 0 var(--ink);
+}
+.search-panel label{font-size:0.72rem; text-transform:uppercase; letter-spacing:.06em; font-weight:700; color:var(--blue-deep); display:block; margin-bottom:4px;}
+.search-panel input, .search-panel select{
+  width:100%; padding:9px 10px; border-radius:8px; border:1.5px solid var(--line); font-family:inherit; font-size:0.92rem; background:#fff;
+}
+
+section{max-width:1180px; margin:0 auto; padding: 34px 28px;}
+.section-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:18px; flex-wrap:wrap; gap:8px;}
+.section-head h2{font-size:1.55rem; margin:0; color:var(--blue-deep);}
+.section-head .sub{color:#55556b; font-size:0.9rem;}
+
+.grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(270px,1fr)); gap:18px;}
+.card{
+  background:var(--card); border:2.5px solid var(--ink); border-radius:var(--radius);
+  padding:0 0 16px; display:flex; flex-direction:column; gap:8px; position:relative;
+  box-shadow:4px 4px 0 var(--ink);
+  overflow:hidden;
+}
+.card .thumb{width:100%; aspect-ratio: 240/130; display:block; border-bottom:2.5px solid var(--ink); background:var(--bg);}
+.card .card-body{padding:0 16px; display:flex; flex-direction:column; gap:8px; flex-grow:1;}
+.card .type-tag{
+  align-self:flex-start; font-size:0.66rem; text-transform:uppercase; letter-spacing:.06em; font-weight:700;
+  padding:3px 9px; border-radius:999px; color:#fff; margin-top:12px;
+}
+.type-open_air_market{background:var(--violet);}
+.type-supermarket, .type-supermarket_bakery{background:var(--blue);}
+.type-restaurant{background:var(--teal);}
+.type-street_food{background:var(--coral);}
+.type-cafe{background:var(--plum);}
+.type-grocery_store{background:var(--slate);}
+.card h3{margin:2px 0 0; font-size:1.12rem;}
+.card .neigh{font-size:0.82rem; color:var(--teal-deep); font-weight:700;}
+.card .desc{font-size:0.85rem; color:#4a4a5c; flex-grow:1;}
+.card .meta-row{display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; border-top:1.5px dashed var(--line); padding-top:8px;}
+.stars{color:var(--teal-deep); font-weight:700;}
+.tags{display:flex; flex-wrap:wrap; gap:6px;}
+.chip{font-size:0.7rem; background:var(--bg); border:1.5px solid var(--line); border-radius:999px; padding:3px 9px; font-weight:600; color:var(--blue-deep);}
+.card .why{font-size:0.78rem; background:#F1EBFC; border:1.5px dashed var(--violet); border-radius:8px; padding:6px 8px; color:var(--violet-deep);}
+.card-actions{display:flex; gap:8px; margin-top:4px;}
+.card label.select-row{display:flex; align-items:center; font-size:0.82rem; font-weight:600; gap:6px;}
+.card input[type=checkbox]{transform:scale(1.15);}
+
+.trip-builder{
+  background:var(--blue-deep); color:#fff; border-radius:var(--radius); padding:18px;
+  display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+  border:2.5px solid var(--ink); box-shadow:5px 5px 0 var(--ink);
+}
+.trip-builder .count{font-weight:700; font-family: Georgia, serif; font-size:1.3rem;}
+.trip-builder button.primary{background:var(--teal); border-color:var(--ink); color:#fff;}
+
+footer{
+  border-top:3px solid var(--ink); padding:26px 28px; text-align:center; font-size:0.82rem; color:#55556b;
+}
+
+.overlay{position:fixed; inset:0; background:rgba(16,16,43,0.6); display:none; align-items:center; justify-content:center; z-index:100; padding:16px;}
+.overlay.show{display:flex;}
+.modal{background:#fff; border:2.5px solid var(--ink); border-radius:var(--radius); padding:26px; width:100%; max-width:420px; box-shadow:6px 6px 0 var(--ink);}
+.modal h2{margin-top:0; color:var(--blue-deep);}
+.modal label{display:block; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--blue-deep); margin:12px 0 4px;}
+.modal input, .modal select{width:100%; padding:9px 10px; border-radius:8px; border:1.5px solid var(--line); font-family:inherit;}
+.modal .switch{font-size:0.85rem; margin-top:14px; text-align:center; cursor:pointer; text-decoration:underline; font-weight:600; color:var(--violet-deep);}
+.modal-actions{display:flex; gap:10px; margin-top:18px;}
+.error-msg{color:var(--violet-deep); font-size:0.85rem; margin-top:8px; display:none; font-weight:600;}
+.pref-check{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;}
+.pref-check label{display:inline-flex; align-items:center; gap:4px; background:var(--bg); padding:5px 9px; border-radius:999px; font-size:0.76rem; font-weight:600; text-transform:none; letter-spacing:0; color:var(--ink); border:1.5px solid var(--line);}
+
+.empty{padding:30px; text-align:center; color:#6a6a80; font-size:0.92rem; border:2.5px dashed var(--line); border-radius:var(--radius);}
+.toast{
+  position:fixed; bottom:20px; left:50%; transform:translateX(-50%);
+  background:var(--ink); color:#fff; padding:10px 18px; border-radius:999px; font-size:0.85rem; font-weight:600;
+  opacity:0; pointer-events:none; transition:opacity .25s ease, bottom .25s ease; z-index:200;
+}
+.toast.show{opacity:1; bottom:32px;}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;}
+  .search-panel{grid-template-columns:1fr 1fr;}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  button:hover{transform:none;}
+}
+
+
+
+.card .thumb{ cursor: zoom-in; }
+
+/* ============================================================
+   Polish pass: buttons + forms (search, login, admin)
+   ============================================================ */
+
+/* Consistent, nicer inputs everywhere: search bar, modals, admin forms */
+input, select, textarea {
+  font-family: inherit;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+input::placeholder, textarea::placeholder {
+  color: #9a9ab0;
+}
+input:hover, select:hover, textarea:hover {
+  border-color: var(--blue) !important;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--violet) !important;
+  box-shadow: 0 0 0 4px rgba(124,58,237,0.14) !important;
+  background: #fff;
+}
+
+/* Buttons: smoother, more tactile */
+button, .btn {
+  letter-spacing: 0.01em;
+}
+button.primary, button.secondary {
+  background-size: 200% auto;
+  transition: background-position .4s ease, transform .15s ease, box-shadow .15s ease;
+}
+button.primary:hover, button.secondary:hover {
+  background-position: right center;
+  transform: translateY(-2px) scale(1.02);
+}
+button.primary:active, button.secondary:active, button.ghost:active {
+  transform: scale(0.97);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Login form: a bit more breathing room between fields */
+.admin-login-box form label,
+.modal form label {
+  margin-top: 16px;
+}
+.admin-login-box input,
+.modal input {
+  font-size: 0.95rem;
+}
+
+/* Admin forms: clearer visual grouping */
+.admin-form input:focus,
+.admin-form select:focus,
+.admin-form textarea:focus {
+  background: #fbfaff;
+}
+.admin-form-grid > div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Search bar: subtle lift on focus-within for the whole panel */
+.search-panel:focus-within {
+  box-shadow: var(--shadow-lg);
+}
+
+/* Checkboxes: match the color system instead of default browser blue */
+input[type=checkbox] {
+  accent-color: var(--violet);
+}
+
+/* ============================================================
+   Polish pass: buttons + forms (search, login, admin)
+   ============================================================ */
+
+/* Consistent, nicer inputs everywhere: search bar, modals, admin forms */
+input, select, textarea {
+  font-family: inherit;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+input::placeholder, textarea::placeholder {
+  color: #9a9ab0;
+}
+input:hover, select:hover, textarea:hover {
+  border-color: var(--blue) !important;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--violet) !important;
+  box-shadow: 0 0 0 4px rgba(124,58,237,0.14) !important;
+  background: #fff;
+}
+
+/* Buttons: smoother, more tactile */
+button, .btn {
+  letter-spacing: 0.01em;
+}
+button.primary, button.secondary {
+  background-size: 200% auto;
+  transition: background-position .4s ease, transform .15s ease, box-shadow .15s ease;
+}
+button.primary:hover, button.secondary:hover {
+  background-position: right center;
+  transform: translateY(-2px) scale(1.02);
+}
+button.primary:active, button.secondary:active, button.ghost:active {
+  transform: scale(0.97);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Login form: a bit more breathing room between fields */
+.admin-login-box form label,
+.modal form label {
+  margin-top: 16px;
+}
+.admin-login-box input,
+.modal input {
+  font-size: 0.95rem;
+}
+
+/* Admin forms: clearer visual grouping */
+.admin-form input:focus,
+.admin-form select:focus,
+.admin-form textarea:focus {
+  background: #fbfaff;
+}
+.admin-form-grid > div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Search bar: subtle lift on focus-within for the whole panel */
+.search-panel:focus-within {
+  box-shadow: var(--shadow-lg);
+}
+
+/* Checkboxes: match the color system instead of default browser blue */
+input[type=checkbox] {
+  accent-color: var(--violet);
+}

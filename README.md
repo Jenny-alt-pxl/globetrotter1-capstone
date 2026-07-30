@@ -1,7 +1,38 @@
 # GlobeTrotter – Travel Assistant
 
-GlobeTrotter is a **monolithic Flask application** that serves as the starting point for a semester-long capstone project.  
+GlobeTrotter is a **monolithic application** that serves as the starting point for a semester-long capstone project.  
 Students build the monolith first, then refactor it into microservices, and finally deploy it to the cloud with resilience patterns using Docker, Kubernetes, and cloud-native tooling.
+
+> **Note:** the sections below (Project Structure, REST API examples, Running Locally) describe the
+> original Flask/Python scaffold. The current Phase 1 implementation has since been rebuilt in
+> Node.js/Express (`backend/`) with a static HTML/CSS/JS frontend (`Frontend/`) — those sections are
+> kept here for historical reference and will need updating to match.
+
+---
+
+## Project Roadmap
+
+**Key Insight:** GlobeTrotter is not just a class project — it is a **portfolio project** that
+demonstrates your understanding of distributed systems. By the end of the semester, you will have
+built a system that you can show to potential employers.
+
+### The Four Phases at a Glance
+
+The project progresses through four phases, each building on the previous one:
+
+| Phase                      | Key Learning Outcomes |
+|-----------------------------|------------------------|
+| Phase 1: Monolith           | Understand the limitations of centralized architectures. Build a working REST API. |
+| Phase 2: Microservices      | Learn service decomposition, inter-service communication, and API design. |
+| Phase 3: Cloud Deployment   | Experience containerization, load balancing, auto-scaling, and cloud deployment. |
+| Phase 4: Resilience         | Implement caching, message queues, circuit breakers, and fault tolerance. |
+
+**Key Insight:** Each phase introduces new challenges that mirror real-world problems. You will
+learn by solving these problems — not by memorizing theory. The project is designed to be
+incremental, so you can build confidence as you progress.
+
+> **Where we are now:** Phase 1 (Monolith) — implemented in `backend/` (Node.js/Express) and
+> `Frontend/` (static HTML/CSS/JS), backed by a single JSON file (`Database/data/db.json`).
 
 ---
 

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yaounde Market Hub — Admin</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <header class="top">
+        <div class="brand">
+            <div class="brand-mark"></div>
+            <div>
+                <div class="name">Yaounde Market Hub</div>
+                <div class="tag">Admin dashboard</div>
+            </div>
+        </div>
+        <nav class="auth-area">
+            <a href="index.html" style="font-size:0.8rem; color:var(--blue-deep); text-decoration:none; margin-right:6px;">Back to site</a>
+            <div id="userChip" style="display:none;"><span class="pill" id="userName"></span><button class="ghost" id="logoutBtn">Log out</button></div>
+        </nav>
+    </header>
+
+    <section id="loginGate">
+        <div class="admin-login-box">
+            <h2>Admin log in</h2>
+            <div class="sub">Sign in with an admin account to manage markets.</div>
+            <form id="adminLoginForm">
+                <label for="loginEmail">Email</label>
+                <input id="loginEmail" type="email" placeholder="you@example.com" required>
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" type="password" placeholder="********" required>
+                <div class="error-msg" id="loginError"></div>
+                <div class="modal-actions">
+                    <button type="submit" class="primary">Log in</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section id="adminPanel" style="display:none;">
+        <div class="section-head">
+            <div>
+                <h2>Create a market</h2>
+            </div>
+        </div>
+        <form id="createForm" class="admin-form">
+            <div class="admin-form-grid">
+                <div>
+                    <label for="newName">Name</label>
+                    <input id="newName" placeholder="e.g. Marché Etoudi" required>
+                </div>
+                <div>
+                    <label for="newType">Type</label>
+                    <select id="newType" required>
+                        <option value="open_air_market">Open-air market</option>
+                        <option value="supermarket">Supermarket</option>
+                        <option value="supermarket_bakery">Supermarket + Bakery</option>
+                        <option value="restaurant">Restaurant (sit-down)</option>
+                        <option value="street_food">Street food</option>
+                        <option value="cafe">Café</option>
+                        <option value="grocery_store">Neighborhood grocery</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="newNeighborhood">Neighborhood</label>
+                    <input id="newNeighborhood" placeholder="e.g. Messassi" required>
+                </div>
+                <div>
+                    <label for="newAddress">Address</label>
+                    <input id="newAddress" placeholder="e.g. Carrefour Messassi, Yaoundé">
+                </div>
+                <div>
+                    <label for="newHours">Opening hours</label>
+                    <input id="newHours" placeholder="e.g. Every day, 6:00 AM - 7:00 PM">
+                </div>
+                <div>
+                    <label for="newPrice">Price range</label>
+                    <select id="newPrice">
+                        <option value="low">Budget-friendly</option>
+                        <option value="medium">Mid-range</option>
+                        <option value="medium_high">Premium</option>
+                    </select>
+                </div>
+            </div>
+            <label for="newDescription">Description</label>
+            <textarea id="newDescription" rows="3" placeholder="Short description of this market"></textarea>
+            <div class="error-msg" id="createError"></div>
+            <div class="modal-actions">
+                <button type="submit" class="primary">Create market</button>
+            </div>
+        </form>
+
+        <div class="section-head" style="margin-top:28px;">
+            <div>
+                <h2>Markets</h2>
+                <div class="sub" id="adminListSub">Loading...</div>
+            </div>
+        </div>
+        <div id="adminList"></div>
+    </section>
+
+    <!-- Edit market modal -->
+    <div class="overlay" id="editOverlay">
+        <div class="modal">
+            <h2>Edit market</h2>
+            <form id="editForm">
+                <input type="hidden" id="editId">
+                <label for="editName">Name</label>
+                <input id="editName" required>
+                <label for="editNeighborhood">Neighborhood</label>
+                <input id="editNeighborhood" required>
+                <label for="editAddress">Address</label>
+                <input id="editAddress">
+                <label for="editDescription">Description</label>
+                <input id="editDescription">
+                <label for="editHours">Opening hours</label>
+                <input id="editHours">
+                <label for="editRating">Rating</label>
+                <input id="editRating" type="number" min="0" max="5" step="0.1">
+                <div class="error-msg" id="editError"></div>
+                <div class="modal-actions">
+                    <button type="button" class="ghost" id="closeEdit">Cancel</button>
+                    <button type="submit" class="primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

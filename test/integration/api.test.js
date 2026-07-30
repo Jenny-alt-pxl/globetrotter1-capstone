@@ -1,4 +1,4 @@
-// test/integration/api.test.js
+﻿// test/integration/api.test.js
 // Integration test suite for the Phase 1 Monolith — exercises the real
 // HTTP endpoints end-to-end via Supertest. For isolated logic tests (no
 // HTTP, no auth), see test/unit/.
@@ -47,7 +47,7 @@ describe('GET /api/destinations', () => {
     });
 
     it('supports text search by query param', async() => {
-        const res = await request(app).get('/api/destinations?q=DÔVV');
+        const res = await request(app).get('/api/destinations?q=' + encodeURIComponent('DÔVV'));
         expect(res.statusCode).toBe(200);
         expect(res.body.results.every(m => m.name.includes('DÔVV'))).toBe(true);
     });

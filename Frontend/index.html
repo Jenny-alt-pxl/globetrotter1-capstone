@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yaounde Market Hub — Find markets, supermarkets and fresh products across Yaounde</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <header class="top">
+        <div class="brand">
+            <div class="brand-mark"></div>
+            <div>
+                <div class="name">Yaounde Market Hub</div>
+                <div class="tag">Find markets, supermarkets and fresh products across Yaounde</div>
+            </div>
+        </div>
+        <nav class="auth-area">
+            <a href="admin.html" style="font-size:0.8rem; color:var(--blue-deep); text-decoration:none; margin-right:6px;">Admin</a>
+            <div id="userChip"><span class="pill" id="userName"></span><button class="ghost" id="logoutBtn">Log out</button></div>
+            <div id="guestChip">
+                <button class="ghost" id="openLogin">Log in</button>
+                <button class="primary" id="openRegister">Sign up</button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="hero wax-print">
+        <div>
+            <div class="friday-badge">Big market day in Messassi: Friday</div>
+            <h1 class="display">Find markets, supermarkets and fresh products across Yaounde.</h1>
+            <p class="lede">Yaounde Market Hub recommends open-air markets and supermarkets across the city — Marche Messassi, DOVV, Domino, Mahima, Santa Lucia, Casino, Carrefour, Super U, Spar and more — matched to how you shop.</p>
+            <div class="hero-cta">
+                <button type="button" class="primary" id="heroExplore">Explore markets</button>
+                <button type="button" class="ghost" id="heroSignup">Create a free account</button>
+            </div>
+            <div class="hero-stats" id="heroStats"></div>
+        </div>
+        <div class="hero-art">
+            <div class="layer l1"></div>
+            <div class="layer l2"></div>
+            <div class="diamonds"></div>
+            <div class="stalls">
+                <div class="stall"></div>
+                <div class="stall"></div>
+                <div class="stall"></div>
+                <div class="stall"></div>
+                <div class="stall"></div>
+                <div class="stall"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="search-bar">
+        <div class="search-panel">
+            <div>
+                <label for="q">Search</label>
+                <input id="q" placeholder="e.g. bread, DÔVV, produce...">
+            </div>
+            <div>
+                <label for="neighborhood">Neighborhood</label>
+                <select id="neighborhood">
+        <option value="">All</option>
+        <option value="Messassi">Messassi</option>
+        <option value="Odza">Odza</option>
+        <option value="Mokolo">Mokolo</option>
+        <option value="Awae">Awae</option>
+        <option value="Nkolbisson">Nkolbisson</option>
+      </select>
+            </div>
+            <div>
+                <label for="type">Type</label>
+                <select id="type">
+        <option value="">All</option>
+        <option value="open_air_market">Open-air market</option>
+        <option value="supermarket">Supermarket</option>
+        <option value="supermarket_bakery">Supermarket + Bakery</option>
+        <option value="restaurant">Restaurant (sit-down)</option>
+        <option value="street_food">Street food</option>
+        <option value="cafe">Café</option>
+        <option value="grocery_store">Neighborhood grocery</option>
+      </select>
+            </div>
+            <div>
+                <label for="price">Budget</label>
+                <select id="price">
+        <option value="">All</option>
+        <option value="low">Budget-friendly</option>
+        <option value="medium">Mid-range</option>
+        <option value="medium_high">Premium</option>
+      </select>
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+                <button class="primary" id="searchBtn">Search</button>
+            </div>
+        </div>
+    </div>
+
+    <section id="recommendationsSection">
+        <div class="section-head">
+            <div>
+                <h2>Recommended for you</h2>
+                <div class="sub" id="recSub">Log in for personalized picks — meanwhile, here is what is trending.</div>
+            </div>
+        </div>
+        <div class="grid" id="recGrid"></div>
+    </section>
+
+    <section id="resultsSection">
+        <div class="section-head">
+            <div>
+                <h2>All markets &amp; supermarkets</h2>
+                <div class="sub" id="resultsSub">Loading...</div>
+            </div>
+        </div>
+        <div class="grid" id="resultsGrid"></div>
+    </section>
+
+    <section id="tripSection">
+        <div class="trip-builder">
+            <div>
+                <div class="count"><span id="selCount">0</span> place(s) selected</div>
+                <div style="font-size:0.85rem; opacity:0.9;">Check off places above to build a shopping itinerary.</div>
+            </div>
+            <button class="primary" id="createTripBtn">Create itinerary</button>
+        </div>
+    </section>
+
+    <section id="myTripsSection" style="display:none;">
+        <div class="section-head">
+            <div>
+                <h2>My itineraries</h2>
+            </div>
+        </div>
+        <div class="grid" id="tripsGrid"></div>
+    </section>
+
+    <footer>
+        Yaounde Market Hub &middot; Find markets, supermarkets and fresh products across the city.
+    </footer>
+
+    <!-- Auth modal -->
+    <div class="overlay" id="authOverlay">
+        <div class="modal">
+            <h2 id="authTitle">Log in</h2>
+            <form id="authForm">
+                <div id="nameField" style="display:none;">
+                    <label for="authName">Name</label>
+                    <input id="authName" placeholder="Your name">
+                </div>
+                <label for="authEmail">Email</label>
+                <input id="authEmail" type="email" placeholder="you@example.com" required>
+                <label for="authPassword">Password</label>
+                <input id="authPassword" type="password" placeholder="********" required>
+                <div id="prefsField" style="display:none;">
+                    <label>Your preferences</label>
+                    <div class="pref-check">
+                        <label><input type="checkbox" value="produce"> Fresh produce</label>
+                        <label><input type="checkbox" value="bakery"> Bakery</label>
+                        <label><input type="checkbox" value="groceries"> Groceries</label>
+                        <label><input type="checkbox" value="cosmetics"> Cosmetics</label>
+                        <label><input type="checkbox" value="budget_friendly"> Budget-friendly</label>
+                        <label><input type="checkbox" value="clothing"> Clothing</label>
+                    </div>
+                </div>
+                <div class="error-msg" id="authError"></div>
+                <div class="modal-actions">
+                    <button type="button" class="ghost" id="closeAuth">Cancel</button>
+                    <button type="submit" class="primary" id="authSubmit">Log in</button>
+                </div>
+                <div class="switch" id="authSwitch">Don't have an account? Sign up.</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Trip modal -->
+    <div class="overlay" id="tripOverlay">
+        <div class="modal">
+            <h2>Create itinerary</h2>
+            <form id="tripForm">
+                <label for="tripTitle">Title</label>
+                <input id="tripTitle" placeholder="e.g. Weekend shopping run" required>
+                <label for="tripDate">Planned date</label>
+                <input id="tripDate" type="date">
+                <label for="tripNotes">Notes</label>
+                <input id="tripNotes" placeholder="e.g. Buy produce, then bread">
+                <div class="error-msg" id="tripError"></div>
+                <div class="modal-actions">
+                    <button type="button" class="ghost" id="closeTrip">Cancel</button>
+                    <button type="submit" class="primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="overlay" id="imageOverlay">
+  <div class="modal" style="max-width:80vw; padding:12px; text-align:center;">
+    <img id="imageOverlayPic" src="" alt="" style="max-width:100%; max-height:75vh; border-radius:12px; display:block; margin:0 auto;">
+    <button type="button" class="ghost" id="closeImageOverlay" style="margin-top:14px;">Close</button>
+  </div>
+</div>
+
+<div class="overlay" id="directionsOverlay">
+  <div class="modal" style="max-width:90vw; width:720px; padding:12px;">
+    <h2 id="directionsTitle" style="margin:4px 8px 10px;">Directions</h2>
+    <iframe id="directionsFrame" src="" title="Directions map" style="width:100%; height:65vh; border:0; border-radius:12px; display:block;" loading="lazy"></iframe>
+    <button type="button" class="ghost" id="closeDirections" style="margin-top:14px;">Close</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
+

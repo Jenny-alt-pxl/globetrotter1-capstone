@@ -1,0 +1,192 @@
+/* admin.css — extends styles.css for the admin dashboard, same glass/gradient system */
+
+.admin-login-box {
+    max-width: 440px;
+    margin: 70px auto;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 34px;
+    box-shadow: var(--shadow-lg);
+}
+
+.admin-login-box h2 {
+    margin-top: 0;
+    color: var(--blue-deep);
+}
+
+.admin-login-box .sub {
+    color: #5f5f78;
+    font-size: 0.88rem;
+    margin-bottom: 18px;
+}
+
+.admin-login-box label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--blue-deep);
+    margin: 14px 0 5px;
+}
+
+.admin-login-box input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--line);
+    font-family: inherit;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.admin-login-box input:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(47, 94, 255, 0.15);
+}
+
+.admin-form {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.admin-form label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--blue-deep);
+    margin-bottom: 5px;
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--line);
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.admin-form input:focus,
+.admin-form select:focus,
+.admin-form textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(47, 94, 255, 0.15);
+}
+
+.admin-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+    flex-wrap: wrap;
+    transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.admin-row:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.admin-row .admin-thumb {
+    width: 84px;
+    height: 58px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-row .admin-thumb-placeholder {
+    width: 84px;
+    height: 58px;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--violet) 100%);
+    color: #fff;
+    font-weight: 700;
+    font-family: Georgia, serif;
+    font-size: 1.35rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-row .admin-info {
+    flex-grow: 1;
+    min-width: 200px;
+}
+
+.admin-row .admin-info .name {
+    font-weight: 700;
+    font-size: 1.02rem;
+}
+
+.admin-row .admin-info .meta {
+    font-size: 0.78rem;
+    color: #5f5f78;
+}
+
+.admin-row .admin-actions {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.admin-row .admin-actions button {
+    padding: 7px 14px;
+    font-size: 0.8rem;
+}
+
+.admin-row .admin-actions input[type=file] {
+    font-size: 0.76rem;
+    max-width: 150px;
+}
+/* Push action buttons to the right, even when they wrap to their own line */
+.admin-row .admin-actions {
+  margin-left: auto;
+  justify-content: flex-end;
+}
+
+button.danger {
+    background: #D33B3B;
+    color: #fff;
+    border-color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+}
+button.danger:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+button.danger:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--ink);
+}
