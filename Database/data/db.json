@@ -35,7 +35,9 @@
       "passwordHash": "$2a$10$xUpLV8JAGNebvn7dL6qyM.cUB/ly1f1bF1vs8TmTNaeQa1ZyLqtbW",
       "role": "admin",
       "preferences": [],
-      "visited_market_ids": [],
+      "visited_market_ids": [
+        "mkt-001"
+      ],
       "created_at": "2026-07-30T08:22:22.831Z"
     },
     {
@@ -45,7 +47,9 @@
       "passwordHash": "$2a$10$Zo7e/5WIEKcdUoLyKfPdCuWOy1PFTX/a8vZt3Xj.l5FzhzgV0PbB6",
       "role": "customer",
       "preferences": [],
-      "visited_market_ids": [],
+      "visited_market_ids": [
+        "mkt-013"
+      ],
       "created_at": "2026-07-30T11:55:29.865Z"
     }
   ],
@@ -71,6 +75,28 @@
       "planned_date": "2026-08-01",
       "notes": "to chill",
       "created_at": "2026-07-30T07:34:44.166Z"
+    },
+    {
+      "id": "0400803f-c94a-4dfd-97b8-7a86c8303541",
+      "user_id": "2589a89f-f87c-4813-ae4b-6a1b5ddfbb0f",
+      "title": "buy",
+      "market_ids": [
+        "mkt-013"
+      ],
+      "planned_date": "2026-08-01",
+      "notes": "buy gadgets",
+      "created_at": "2026-07-30T14:56:04.768Z"
+    },
+    {
+      "id": "886b6c4b-9e24-404f-bbcc-5e52f0d99008",
+      "user_id": "731f3190-9ac6-41e2-aff4-2b249aa109ec",
+      "title": "hg",
+      "market_ids": [
+        "mkt-001"
+      ],
+      "planned_date": "2026-08-02",
+      "notes": "buy",
+      "created_at": "2026-07-30T15:44:52.732Z"
     }
   ],
   "markets": [
@@ -225,7 +251,7 @@
       "latitude": 3.8814,
       "longitude": 11.5023,
       "popularity_score": 95,
-      "image": "http://localhost:4000/uploads/mkt-007-1785395482092.jpg"
+      "image": "http://localhost:4000/uploads/mkt-007-1785426424330.webp"
     },
     {
       "id": "mkt-010",
